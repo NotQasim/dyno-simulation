@@ -11,7 +11,6 @@ lab_rpm = np.array([2558, 2777, 2892, 2974, 3005, 3091])
 lab_torque = np.array([7.02, 5.97, 4.32, 3.13, 2.21, 0.065])
 
 t_w_func = CubicSpline(lab_rpm, lab_torque)
-print(f"Torque-RPM Function: {t_w_func}")
 
 np.random.seed(428165)
 
