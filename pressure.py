@@ -10,20 +10,22 @@ import matplotlib.pyplot as plt
 
 
 def clean_data(df):
-  df = df.drop(columns=["Time - Plot 1"]).copy()
-  df = df.rename(columns={
-      "Time - Plot 0": "sample",
-      "Amplitude - Plot 0": "pressure",
-      "Amplitude - Plot 1": "raw_signal"
-  })
+    df = df.drop(columns=["Time - Plot 1"]).copy()
+    df = df.rename(
+        columns={
+            "Time - Plot 0": "sample",
+            "Amplitude - Plot 0": "pressure",
+            "Amplitude - Plot 1": "raw_signal",
+        }
+    )
 
-  samples_per_rev = 1000
-  deg_per_sample = 360.0 / samples_per_rev
+    samples_per_rev = 1000
+    deg_per_sample = 360.0 / samples_per_rev
 
-  df["angle"] = (df["sample"] % samples_per_rev) * deg_per_sample
-  df["angle"] = np.deg2rad(df["angle"])
+    df["angle"] = (df["sample"] % samples_per_rev) * deg_per_sample
+    df["angle"] = np.deg2rad(df["angle"])
 
-  return df
+    return df
 
 
 pv_data_1 = pd.read_excel("PV diagram data 1.xlsx")
@@ -39,12 +41,19 @@ conrod_length = 110
 comp_ratio = 8.5
 displacement_volume = (np.pi / 4) * (bore**2) * stroke
 
+
 def piston_displacement(theta):
-  return (conrod_length + stroke/2) - (stroke/2 * np.cos(theta)) - (np.sqrt((conrod_length**2) - (stroke/2 * np.sin(theta))**2))
+    return (
+        (conrod_length + stroke / 2)
+        - (stroke / 2 * np.cos(theta))
+        - (np.sqrt((conrod_length**2) - (stroke / 2 * np.sin(theta)) ** 2))
+    )
 
 
 def instantaneous_volume(theta):
-  return (displacement_volume / (comp_ratio - 1)) + ((np.pi / 4) * (bore**2) * piston_displacement(theta))
+    return (displacement_volume / (comp_ratio - 1)) + (
+        (np.pi / 4) * (bore**2) * piston_displacement(theta)
+    )
 
 
 pv_data_1["volume"] = pv_data_1["angle"].apply(instantaneous_volume)
