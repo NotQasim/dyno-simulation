@@ -20,21 +20,22 @@ np.random.seed(428165)
 synthetic_brake_power = np.unique(np.random.randint(0, 1253, 100))
 synthetic_fuel_consumption_rate = fcr_bp_func(synthetic_brake_power)
 
-fig, ax = plt.subplots(2, 1, figsize=(12, 17))
+fig_1, ax_1 = plt.subplots(1, 1, figsize=(12, 17))
 
-ax[0].scatter(
+ax_1.scatter(
     lab_brake_power, lab_fuel_consumption_rate, color="red", label="Experimental Data"
 )
-ax[0].scatter(
+ax_1.scatter(
     synthetic_brake_power,
     synthetic_fuel_consumption_rate,
     color="blue",
     label="Synthetic Data",
 )
-ax[0].legend()
-ax[0].set_title("Experimental vs Synthetic Data")
-ax[0].set_xlabel("Brake Power (W)")
-ax[0].set_ylabel("Fuel Consumption Rate (g/s)")
+ax_1.legend()
+ax_1.set_title("Experimental vs Synthetic Data")
+ax_1.set_xlabel("Brake Power (W)")
+ax_1.set_ylabel("Fuel Consumption Rate (g/s)")
+fig_1.savefig("fuel_data_comparison.png", dpi=300, bbox_inches="tight")
 
 slope, intercept = linregress(synthetic_brake_power, synthetic_fuel_consumption_rate)[
     :2
@@ -53,11 +54,11 @@ friction_power = friction_power_func(0)
 print(f"Friction Power: {friction_power} W")
 print(f"BSFC: {slope * 3.6e6} g/kWh")
 
-ax[1].scatter(synthetic_brake_power, synthetic_fuel_consumption_rate, color="green")
-ax[1].plot(brake_power, fuel_consumption_rate, color="green")
-ax[1].plot(
+fig_2, ax_2 = plt.subplots(1, 1, figsize=(12, 8))
+ax_2.scatter(synthetic_brake_power, synthetic_fuel_consumption_rate, color="green")
+ax_2.plot(brake_power, fuel_consumption_rate, color="green")
+ax_2.plot(
     [friction_power, brake_power[0]], [0, fuel_consumption_rate[0]], color="green"
 )
-ax[1].scatter(friction_power, 0, color="green", marker="o")
-
-fig.savefig("fuel.png", dpi=300, bbox_inches="tight")
+ax_2.scatter(friction_power, 0, color="green", marker="o")
+fig_2.savefig("fuel.png", dpi=300, bbox_inches="tight")
