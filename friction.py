@@ -17,9 +17,9 @@ print(f"Willans Line: Fuel Consumption Rate (g/s) = {slope} * Brake Power (W) + 
 brake_power = np.arange(0, 1253, 1)
 fuel_consumption_rate = np.array([(slope*bp + intercept) for bp in brake_power])
 
-bp_fcr_func = interp1d(fuel_consumption_rate, brake_power, fill_value="extrapolate")
+friction_power_func = interp1d(fuel_consumption_rate, brake_power, fill_value="extrapolate")
 
-friction_power = bp_fcr_func(0)
+friction_power = friction_power_func(0)
 print(f"Friction Power: {friction_power} W")
 
 fig, ax = plt.subplots(figsize=(10, 10))
