@@ -16,7 +16,7 @@ np.random.seed(428165)
 
 rpm = np.unique(np.random.randint(2558, 3091, 100))
 torque = t_w_func(rpm)
-minutes = np.arange(1, rpm.size+1, 1)
+minutes = np.arange(1, rpm.size + 1, 1)
 
 fig, ax = plt.subplots(3, 1, figsize=(12, 25))
 
